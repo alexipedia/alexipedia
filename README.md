@@ -1,6 +1,6 @@
 # Alexipedia
 
-Articles by Alexander Alexis, published at https://YOUR-DOMAIN.
+Articles by Alexander Alexis, published at https://alexipedia.com.
 
 - Articles: `src/content/articles/` (one Markdown file each; only `publish: true` goes online)
 - Setup, publishing and comments: see [SETUP.md](SETUP.md)

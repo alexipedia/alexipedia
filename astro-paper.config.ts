@@ -1,14 +1,13 @@
 import { defineAstroPaperConfig } from "./src/types/config";
 
-// Alexipedia site settings. Replace YOUR-DOMAIN and alexipedia
-// once you have them (see SETUP.md).
+// Alexipedia site settings (see SETUP.md).
 export default defineAstroPaperConfig({
   site: {
-    url: "https://YOUR-DOMAIN/",
+    url: "https://alexipedia.com/",
     title: "Alexipedia",
     description: "Articles by Alexander Alexis.",
     author: "Alexander Alexis",
-    profile: "https://YOUR-DOMAIN/en/about/",
+    profile: "https://alexipedia.com/en/about/",
     lang: "en",
     timezone: "Asia/Nicosia",
     dir: "ltr",

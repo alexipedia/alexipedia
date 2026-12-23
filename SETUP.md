@@ -2,13 +2,13 @@
 
 A step-by-step guide, from nothing to a live site with comments. Do the parts in order. Parts 1 to 4 get the site online; part 5 adds comments and can wait.
 
-Wherever you see `YOUR-DOMAIN`, `alexipedia` or `YOUR-CHANNEL`, put in your own.
+Wherever you still see `YOUR-CHANNEL` or `YOUR-NAME`, put in your own.
 
 ## 0. How the site works
 
 - **Drafts:** keep unfinished articles in `src/content/articles/drafts/`. That folder never goes to GitHub, so nobody can see a draft or its earlier versions. You can still preview a draft on your own computer by setting `publish: true` in it.
 - **Publishing:** move the file from `drafts/` up into `src/content/articles/` and commit it. Its public history starts with that commit. After that, don't rename or move the file, because its History link follows the file's name.
-- Each article is one Markdown file in `src/content/articles/`. The file name doesn't matter: the address comes from the `slug` in the front matter, so an article is always at `https://YOUR-DOMAIN/en/articles/<slug>/`. Every page sits under a language folder (`/en/` now, `/el/` for Greek later), and the bare address `https://YOUR-DOMAIN/` sends visitors to `/en/`.
+- Each article is one Markdown file in `src/content/articles/`. The file name doesn't matter: the address comes from the `slug` in the front matter, so an article is always at `https://alexipedia.com/en/articles/<slug>/`. Every page sits under a language folder (`/en/` now, `/el/` for Greek later), and the bare address `https://alexipedia.com/` sends visitors to `/en/`.
 - Only articles with `publish: true` appear on the site. With `publish: false` (or no `publish` line) they stay hidden.
 - The front matter you already use works as it is: `title`, `slug`, `author`, `date`, `publish`, `tags`. You can add `description:` with one sentence for search engines and link previews, and `comments: false` to turn the comment box off for one article.
 - Every article ends with a line that asks readers to support you, followed by a "Patronize me" link to your Support page (change the link text with `linkText` in `src/custom/support.config.ts`). Give an article its own line with `support: "The dragons won't slay themselves."` in its front matter. Without it, the default line in `src/custom/support.config.ts` is used. Before publishing, replace `YOUR-NAME` in `src/content/pages/support.md` with your Liberapay and Ko-fi names.
@@ -31,14 +31,14 @@ Wherever you see `YOUR-DOMAIN`, `alexipedia` or `YOUR-CHANNEL`, put in your own.
 1. Create a GitHub account if you don't have one.
 2. Create a new **public** repository named `alexipedia`. It must be public so that each article's history is visible.
 3. Upload this folder to it (with GitHub Desktop, or `git init`, `git add .`, `git commit`, `git push`).
-4. In `astro-paper.config.ts`, replace `alexipedia` (two places) and `YOUR-CHANNEL`.
+4. In `astro-paper.config.ts`, replace `YOUR-CHANNEL` with your YouTube handle.
 
 ## 3. Buy the domain
 
 1. Create a Cloudflare account at https://dash.cloudflare.com.
 2. Go to **Domain Registration → Register Domains** and buy your domain. Cloudflare sells at cost, without markup.
 3. Check that **WHOIS privacy / redaction** is on, so your real name and address don't appear in the public domain records.
-4. In `astro-paper.config.ts`, replace `YOUR-DOMAIN` (two places).
+4. In `astro-paper.config.ts`, put your domain in `url` and `profile` (already done: `alexipedia.com`).
 
 ## 4. Publish the site with Cloudflare
 
