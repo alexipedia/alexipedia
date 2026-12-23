@@ -1,0 +1,86 @@
+---
+// Rendered on each article page, after the share links and before the
+// previous/next links. Alexipedia: the Giscus comment box.
+import type { CollectionEntry } from "astro:content";
+import { comments, commentThreadId } from "./comments.config";
+
+type Props = {
+  post: CollectionEntry<"posts">;
+};
+
+const { post } = Astro.props;
+const enabled =
+  comments.repoId !== "" &&
+  comments.categoryId !== "" &&
+  post.data.comments !== false;
+---
+
+{
+  enabled && (
+    <section class="mt-10" aria-label="Comments">
+      <h2 class="mb-4 text-2xl font-semibold">Comments</h2>
+      <div
+        class="giscus-thread"
+        data-repo={comments.repo}
+        data-repo-id={comments.repoId}
+        data-category={comments.category}
+        data-category-id={comments.categoryId}
+        data-term={commentThreadId(post.id)}
+      />
+    </section>
+  )
+}
+
+<script>
+  const currentTheme = () =>
+    document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+
+  // Giscus is a script that puts its comment box inside the page. With the
+  // site's instant page changes it has to be added again on every article.
+  function setUp() {
+    const node = document.querySelector<HTMLElement>(".giscus-thread");
+    if (!node || node.querySelector("script, iframe")) return;
+
+    const script = document.createElement("script");
+    script.src = "https://giscus.app/client.js";
+    script.async = true;
+    script.crossOrigin = "anonymous";
+    const settings: Record<string, string> = {
+      repo: node.dataset.repo ?? "",
+      "repo-id": node.dataset.repoId ?? "",
+      category: node.dataset.category ?? "",
+      "category-id": node.dataset.categoryId ?? "",
+      // One discussion per article, found by its exact thread name.
+      mapping: "specific",
+      term: node.dataset.term ?? "",
+      strict: "1",
+      "reactions-enabled": "1",
+      "emit-metadata": "0",
+      "input-position": "bottom",
+      theme: currentTheme(),
+      lang: document.documentElement.lang || "en",
+      loading: "lazy",
+    };
+    for (const [key, value] of Object.entries(settings)) {
+      script.setAttribute(`data-${key}`, value);
+    }
+    node.appendChild(script);
+  }
+
+  // Runs on the first load and after every page change.
+  document.addEventListener("astro:page-load", setUp);
+
+  // Follow the site's light/dark switch.
+  new MutationObserver(() => {
+    const frame = document.querySelector<HTMLIFrameElement>(
+      "iframe.giscus-frame"
+    );
+    frame?.contentWindow?.postMessage(
+      { giscus: { setConfig: { theme: currentTheme() } } },
+      "https://giscus.app"
+    );
+  }).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+</script>

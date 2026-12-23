@@ -1,0 +1,9 @@
+---
+// Alexipedia: every page lives under a language folder (/en/, later /el/
+// and others), so the bare address sends visitors to the English home page.
+// Cloudflare Pages does the same with a proper redirect (public/_redirects);
+// this page is the fallback for the test site on your own computer.
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+return Astro.redirect(getRelativeLocaleUrl("en", ""));
+---

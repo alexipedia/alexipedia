@@ -1,0 +1,220 @@
+---
+// Alexipedia: footnote pop-ups.
+//
+// Hovering over a footnote number (on a computer), tapping it (on a phone
+// or tablet) or tabbing to it (with the keyboard) shows the footnote in a
+// small box next to the number, so readers don't have to scroll to the
+// bottom. Clicking the number on a computer still jumps to the note, and
+// the box has a "Go to note" link for phones.
+---
+
+<script>
+  const SHOW_DELAY = 120; // ms before a hover opens the box
+  const HIDE_DELAY = 250; // ms before leaving the number or box closes it
+
+  let box: HTMLDivElement | null = null;
+  let current: HTMLAnchorElement | null = null;
+  let showTimer: number | undefined;
+  let hideTimer: number | undefined;
+  let lastPointer = "mouse";
+
+  const REF = "a[data-footnote-ref]";
+
+  function getBox(): HTMLDivElement {
+    if (box && box.isConnected) return box;
+    box = document.createElement("div");
+    box.className = "fn-popup";
+    box.id = "fn-popup";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-label", "Footnote");
+    box.hidden = true;
+    box.addEventListener("pointerenter", () => clearTimeout(hideTimer));
+    box.addEventListener("pointerleave", e => {
+      if (e.pointerType === "mouse") scheduleHide();
+    });
+    document.body.appendChild(box);
+    return box;
+  }
+
+  function fill(ref: HTMLAnchorElement): boolean {
+    const id = decodeURIComponent(ref.hash.slice(1));
+    const note = id ? document.getElementById(id) : null;
+    if (!note) return false;
+    const content = note.cloneNode(true) as HTMLElement;
+    content
+      .querySelectorAll("[data-footnote-backref]")
+      .forEach(el => el.remove());
+    content.removeAttribute("id");
+    content.querySelectorAll("[id]").forEach(el => el.removeAttribute("id"));
+
+    const b = getBox();
+    b.replaceChildren();
+    const number = document.createElement("span");
+    number.className = "fn-popup-number";
+    number.textContent = `${ref.textContent?.trim() ?? ""}.`;
+    const body = document.createElement("div");
+    body.className = "fn-popup-body";
+    body.append(...Array.from(content.childNodes));
+    const go = document.createElement("a");
+    go.className = "fn-popup-go";
+    go.href = `#${id}`;
+    go.textContent = "Go to note ↓";
+    go.addEventListener("click", () => hide());
+    b.append(number, body, go);
+    return true;
+  }
+
+  function place(ref: HTMLAnchorElement) {
+    const b = getBox();
+    const margin = 12;
+    const r = ref.getBoundingClientRect();
+    const width = Math.min(480, window.innerWidth - 2 * margin);
+    b.style.width = `${width}px`;
+    let left = r.left + r.width / 2 - width / 2;
+    left = Math.max(margin, Math.min(left, window.innerWidth - width - margin));
+    const height = b.offsetHeight;
+    const below = window.innerHeight - r.bottom;
+    const top =
+      below >= height + margin || below >= r.top
+        ? r.bottom + 6
+        : r.top - height - 6;
+    b.style.left = `${left + window.scrollX}px`;
+    b.style.top = `${Math.max(margin, top) + window.scrollY}px`;
+  }
+
+  function show(ref: HTMLAnchorElement) {
+    clearTimeout(hideTimer);
+    clearTimeout(showTimer);
+    if (current === ref && box && !box.hidden) return;
+    if (!fill(ref)) return;
+    const b = getBox();
+    b.hidden = false;
+    b.style.visibility = "hidden";
+    place(ref);
+    b.style.visibility = "";
+    current?.removeAttribute("aria-expanded");
+    current = ref;
+    ref.setAttribute("aria-expanded", "true");
+    ref.setAttribute("aria-controls", "fn-popup");
+  }
+
+  function hide() {
+    clearTimeout(showTimer);
+    clearTimeout(hideTimer);
+    if (box) box.hidden = true;
+    current?.removeAttribute("aria-expanded");
+    current = null;
+  }
+
+  function scheduleHide() {
+    clearTimeout(showTimer);
+    clearTimeout(hideTimer);
+    hideTimer = window.setTimeout(hide, HIDE_DELAY);
+  }
+
+  const refFrom = (t: EventTarget | null) =>
+    t instanceof Element ? t.closest<HTMLAnchorElement>(REF) : null;
+
+  document.addEventListener("pointerdown", e => {
+    lastPointer = e.pointerType || "mouse";
+    const inBox = box && e.target instanceof Node && box.contains(e.target);
+    if (!inBox && !refFrom(e.target)) hide();
+  });
+
+  document.addEventListener("pointerover", e => {
+    if (e.pointerType !== "mouse") return;
+    const ref = refFrom(e.target);
+    if (!ref) return;
+    clearTimeout(hideTimer);
+    clearTimeout(showTimer);
+    showTimer = window.setTimeout(() => show(ref), SHOW_DELAY);
+  });
+
+  document.addEventListener("pointerout", e => {
+    if (e.pointerType !== "mouse") return;
+    const ref = refFrom(e.target);
+    if (ref && !ref.contains(e.relatedTarget as Node | null)) scheduleHide();
+  });
+
+  // Capture phase, so this runs before the page router handles the link.
+  document.addEventListener(
+    "click",
+    e => {
+      const ref = refFrom(e.target);
+      if (!ref) return;
+      // On a computer, clicking the number still jumps to the note.
+      if (lastPointer === "mouse") {
+        hide();
+        return;
+      }
+      // On a phone or tablet, a tap opens the box instead (tap again to close).
+      e.preventDefault();
+      if (current === ref && box && !box.hidden) hide();
+      else show(ref);
+    },
+    true
+  );
+
+  document.addEventListener("focusin", e => {
+    const ref = refFrom(e.target);
+    if (ref && lastPointer !== "touch") show(ref);
+  });
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && current) {
+      const ref = current;
+      hide();
+      ref.focus({ preventScroll: true });
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (current) place(current);
+  });
+
+  // Close the box when moving to another page.
+  document.addEventListener("astro:before-swap", hide);
+</script>
+
+<style is:global>
+  .fn-popup {
+    position: absolute;
+    z-index: 50;
+    max-height: min(60vh, 24rem);
+    overflow-y: auto;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--background);
+    color: var(--foreground);
+    box-shadow: 0 6px 24px rgb(0 0 0 / 0.18);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  .fn-popup[hidden] {
+    display: none;
+  }
+  .fn-popup-number {
+    float: left;
+    margin-inline-end: 0.4em;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .fn-popup-body p {
+    margin: 0 0 0.5em;
+  }
+  .fn-popup a {
+    text-decoration: underline dashed;
+    text-underline-offset: 3px;
+  }
+  .fn-popup a:hover {
+    color: var(--accent);
+  }
+  .fn-popup .fn-popup-go {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.85rem;
+    color: var(--muted-foreground);
+  }
+</style>
