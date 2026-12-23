@@ -1,0 +1,11 @@
+// Alexipedia: Cloudflare settings. The site is plain files (built into
+// dist/ by `npm run build`), served by Cloudflare's static hosting.
+{
+  "name": "alexipedia",
+  "compatibility_date": "2026-12-23",
+  "assets": {
+    "directory": "./dist",
+    // Unknown addresses show the site's own "page not found" page.
+    "not_found_handling": "404-page"
+  }
+}

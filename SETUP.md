@@ -40,16 +40,17 @@ Wherever you see `YOUR-DOMAIN`, `alexipedia` or `YOUR-CHANNEL`, put in your own.
 3. Check that **WHOIS privacy / redaction** is on, so your real name and address don't appear in the public domain records.
 4. In `astro-paper.config.ts`, replace `YOUR-DOMAIN` (two places).
 
-## 4. Publish the site with Cloudflare Pages
+## 4. Publish the site with Cloudflare
 
-1. In Cloudflare, go to **Workers & Pages → Create → Pages → Connect to Git**, and pick the `alexipedia` repository.
-2. Build settings:
-   - Framework preset: **Astro**
+1. In Cloudflare, go to **Workers & Pages** → **Create application** → **From Git repository** → **Connect GitHub**, and pick the `alexipedia` repository (give Cloudflare access to that repository only).
+2. Settings (Cloudflare usually fills these in itself; check them):
+   - Project name: `alexipedia`
    - Build command: `npm run build`
-   - Build output directory: `dist`
-   - Environment variable: `NODE_VERSION` = `22.23.4` (or newer)
-3. Click **Save and Deploy**. A few minutes later the site is live at an address ending in `.pages.dev`.
-4. Under **Custom domains**, add your domain. Cloudflare sets up the address and HTTPS by itself.
+   - Deploy command: `npx wrangler deploy`
+   - Production branch: `main`
+   The rest comes from `wrangler.jsonc` and `.node-version` in the repository.
+3. Click **Deploy**. A few minutes later the site is live at an address ending in `.workers.dev`.
+4. Later, under the project's **Settings** → **Domains & Routes**, add your domain. Cloudflare sets up the address and HTTPS by itself.
 
 From now on, every time you push a change to GitHub, the site rebuilds by itself.
 
