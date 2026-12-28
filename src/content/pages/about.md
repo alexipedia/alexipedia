@@ -10,3 +10,5 @@ Alexipedia is where I'm slowly uploading my brain to the internet, one article a
 I footnote my sources, so you can check them, and every edit is public, so you can check me: the History link under each title shows every change I've made.
 
 The articles are free and the site has no ads. Later, so the plan goes, there will also be courses for subscribers.
+
+To reach me privately, whether with a correction, a thought or anything else, write to [contact@alexipedia.com](mailto:contact@alexipedia.com).
