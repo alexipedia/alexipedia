@@ -6,10 +6,10 @@
 export const comments = {
   // Your site's repository, e.g. "alexander-alexis/alexipedia"
   repo: "alexipedia/alexipedia",
-  repoId: "",
+  repoId: "R_kgDOWelxsw",
   // The Discussions category that holds the comments
   category: "Comments",
-  categoryId: "",
+  categoryId: "DIC_kwDOWelxs84DOlM9",
 };
 
 // Each article's comment thread is named after its slug, never after the
