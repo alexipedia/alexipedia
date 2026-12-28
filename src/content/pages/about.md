@@ -11,4 +11,4 @@ I footnote my sources, so you can check them, and every edit is public, so you c
 
 The articles are free and the site has no ads. Later, so the plan goes, there will also be courses for subscribers.
 
-To reach me privately, whether with a correction, a thought or anything else, write to [contact@alexipedia.com](mailto:contact@alexipedia.com).
+To reach me privately, write to [contact@alexipedia.com](mailto:contact@alexipedia.com).
