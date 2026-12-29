@@ -2,7 +2,7 @@
 
 A step-by-step guide, from nothing to a live site with comments. Do the parts in order. Parts 1 to 4 get the site online; part 5 adds comments and can wait.
 
-Wherever you still see `YOUR-CHANNEL` or `YOUR-NAME`, put in your own.
+Wherever you still see `YOUR-CHANNEL`, put in your own.
 
 ## 0. How the site works
 
@@ -11,7 +11,7 @@ Wherever you still see `YOUR-CHANNEL` or `YOUR-NAME`, put in your own.
 - Each article is one Markdown file in `src/content/articles/`. The file name doesn't matter: the address comes from the `slug` in the front matter, so an article is always at `https://alexipedia.com/en/articles/<slug>/`. Every page sits under a language folder (`/en/` now, `/el/` for Greek later), and the bare address `https://alexipedia.com/` sends visitors to `/en/`.
 - Only articles with `publish: true` appear on the site. With `publish: false` (or no `publish` line) they stay hidden.
 - The front matter you already use works as it is: `title`, `slug`, `author`, `date`, `publish`, `tags`. You can add `description:` with one sentence for search engines and link previews, and `comments: false` to turn the comment box off for one article.
-- Every article ends with a line that asks readers to support you, followed by a "Patronize me" link to your Support page (change the link text with `linkText` in `src/custom/support.config.ts`). Give an article its own line with `support: "The dragons won't slay themselves."` in its front matter. Without it, the default line in `src/custom/support.config.ts` is used. Before publishing, replace `YOUR-NAME` in `src/content/pages/support.md` with your Liberapay and Ko-fi names.
+- Every article ends with a line that asks readers to support you, followed by a "Patronize me" link to your Support page (change the link text with `linkText` in `src/custom/support.config.ts`). Give an article its own line with `support: "The dragons won't slay themselves."` in its front matter. Without it, the default line in `src/custom/support.config.ts` is used.
 - Each article page has a "History" link to its edit history on GitHub.
 - Comments are filed under the slug, not the page's address. **Never change an article's slug once it is published**: its address and its comments both depend on it.
 
