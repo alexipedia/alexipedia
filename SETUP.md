@@ -2,8 +2,6 @@
 
 A step-by-step guide, from nothing to a live site with comments. Do the parts in order. Parts 1 to 4 get the site online; part 5 adds comments and can wait.
 
-Wherever you still see `YOUR-CHANNEL`, put in your own.
-
 ## 0. How the site works
 
 - **Drafts:** keep unfinished articles in `src/content/articles/drafts/`. That folder never goes to GitHub, so nobody can see a draft or its earlier versions. You can still preview a draft on your own computer by setting `publish: true` in it.
@@ -31,7 +29,7 @@ Wherever you still see `YOUR-CHANNEL`, put in your own.
 1. Create a GitHub account if you don't have one.
 2. Create a new **public** repository named `alexipedia`. It must be public so that each article's history is visible.
 3. Upload this folder to it (with GitHub Desktop, or `git init`, `git add .`, `git commit`, `git push`).
-4. In `astro-paper.config.ts`, replace `YOUR-CHANNEL` with your YouTube handle.
+4. In `astro-paper.config.ts`, the YouTube icon points to `https://www.youtube.com/@AlexipediaOfficial`. Change it there if the handle changes.
 
 ## 3. Buy the domain
 

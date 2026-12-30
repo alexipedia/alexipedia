@@ -30,7 +30,7 @@ export default defineAstroPaperConfig({
     toc: false,
   },
   socials: [
-    { name: "youtube", url: "https://www.youtube.com/@YOUR-CHANNEL" },
+    { name: "youtube", url: "https://www.youtube.com/@AlexipediaOfficial" },
     { name: "github", url: "https://github.com/alexipedia/alexipedia" },
   ],
   shareLinks: [
