@@ -31,6 +31,11 @@ export default defineAstroPaperConfig({
   },
   socials: [
     { name: "youtube", url: "https://www.youtube.com/@AlexipediaOfficial" },
+    {
+      name: "x",
+      url: "https://x.com/alexxipedia",
+      linkTitle: "Alexander Alexis on X",
+    },
     { name: "github", url: "https://github.com/alexipedia/alexipedia" },
   ],
   shareLinks: [
